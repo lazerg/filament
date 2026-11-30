@@ -853,6 +853,8 @@ class Select extends Field implements Contracts\CanDisableOptions, Contracts\Has
         $this->getSelectedRecordUsing(static function (Select $component, $state) use ($modifyQueryUsing): ?Model {
             $normalizeEnumValue = static fn (mixed $value): mixed => ($value instanceof BackedEnum) ? $value->value : $value;
 
+            $state = $normalizeEnumValue($state);
+
             $relationship = $component->getRelationship();
 
             if (

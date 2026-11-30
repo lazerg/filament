@@ -303,6 +303,8 @@ class ModalTableSelect extends Field implements HasEmbeddedView
     {
         $normalizeEnumValue = static fn (mixed $value): mixed => ($value instanceof BackedEnum) ? $value->value : $value;
 
+        $state = $normalizeEnumValue($state);
+
         $relationship = $this->getRelationship();
 
         if (
